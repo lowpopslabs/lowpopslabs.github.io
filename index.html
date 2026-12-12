@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="LowPopSlabs — private graded slab vault buying, selling, and privately sourcing authenticated low-pop slabs across Pokémon, NBA, NFL, MLB, and One Piece. DM @lowpopslabs on Instagram." />
+<link rel="icon" href="data:," />
+<title>LowPopSlabs — Private Graded Slab Vault</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#06070a; --bg2:#0d0f15; --surface:#12151e; --surface2:#181c28;
+    --text:#f7f8fa; --muted:#9aa2b6; --faint:#6b7388;
+    --gold:#dfb84c; --gold-bright:#f5d67b; --gold-deep:#b58822;
+    --border:rgba(255,255,255,.08); --gold-border:rgba(223,184,76,.34);
+    --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:
+      radial-gradient(900px 480px at 12% -80px, rgba(223,184,76,.13), transparent 60%),
+      radial-gradient(800px 420px at 92% 120px, rgba(223,184,76,.07), transparent 60%),
+      var(--bg);
+    color:var(--text); line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  a{color:inherit;text-decoration:none}
+  button{font-family:inherit;min-height:36px}
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  ::selection{background:rgba(223,184,76,.35)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:30;background:rgba(6,7,10,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0}
+  .brand{display:inline-flex;align-items:center;gap:12px;min-height:44px}
+  .brand-logo{width:44px;height:44px;object-fit:contain;border-radius:11px;background:#000;padding:3px;border:1px solid var(--gold-border)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.1}
+  .brand-name{font-weight:800;letter-spacing:.15em;font-size:1.02rem;background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .brand-tag{font-size:.64rem;letter-spacing:.18em;color:var(--muted);margin-top:3px;text-transform:uppercase}
+  .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+  .nav-links a{padding:10px 12px;border-radius:8px}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.btn{padding:10px 16px;color:#090a0d}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:10px;font-weight:700;font-size:.92rem;cursor:pointer;border:1px solid transparent;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,color .16s ease;min-height:44px}
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold));color:#090a0d;box-shadow:0 8px 24px rgba(223,184,76,.22)}
+  .btn-gold:hover{box-shadow:0 12px 30px rgba(223,184,76,.34)}
+  .btn-outline{background:rgba(255,255,255,.02);border-color:var(--border);color:var(--text)}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold-bright)}
+  .btn-sm{padding:9px 14px;font-size:.82rem;border-radius:8px;min-height:40px}
+
+  /* Hero */
+  .hero{padding:64px 0 56px;border-bottom:1px solid var(--border)}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .85fr;gap:44px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(223,184,76,.09);border:1px solid var(--gold-border);color:var(--gold-bright);font-size:.7rem;font-weight:700;letter-spacing:.16em;margin-bottom:18px}
+  h1{font-size:clamp(2.3rem,4.8vw,3.6rem);line-height:1.06;letter-spacing:-.02em;font-weight:800;margin-bottom:18px}
+  h1 span{background:linear-gradient(135deg,var(--gold-bright),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero-copy{color:var(--muted);font-size:1.04rem;max-width:600px;margin-bottom:28px}
+  .hero-copy strong{color:var(--text)}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+  .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:22px;border-top:1px solid var(--border)}
+  .metric-val{color:var(--gold-bright);font-weight:800;font-size:.98rem}
+  .metric-lbl{color:var(--muted);font-size:.79rem;margin-top:2px;line-height:1.45}
+  .hero-emblem-card{background:linear-gradient(165deg,rgba(24,28,40,.94),rgba(9,10,14,.98));border:1px solid var(--gold-border);border-radius:22px;padding:34px 28px;text-align:center;box-shadow:0 28px 60px rgba(0,0,0,.55)}
+  .hero-emblem{width:172px;height:172px;object-fit:contain;margin:0 auto 16px;display:block;border-radius:24px;background:#000;padding:10px;border:1px solid var(--gold-border)}
+  .emblem-title{font-weight:800;letter-spacing:.16em;font-size:1rem;color:var(--gold-bright)}
+  .emblem-sub{color:var(--muted);font-size:.88rem;margin:6px auto 18px;max-width:300px}
+  .emblem-tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .emblem-tags span{font-size:.72rem;color:var(--gold-bright);background:rgba(223,184,76,.09);border:1px solid var(--gold-border);padding:5px 11px;border-radius:999px;font-weight:600}
+
+  /* Sections */
+  section{padding:64px 0;border-bottom:1px solid var(--border)}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+  .section-kicker{color:var(--gold);font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:6px}
+  h2{font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.01em;font-weight:800}
+  .section-sub{color:var(--muted);font-size:.96rem;max-width:640px;margin-top:6px}
+  .count{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--faint)}
+
+  /* Toolbar */
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filter-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:999px;font-size:.83rem;font-weight:600;cursor:pointer;transition:.15s ease;min-height:40px}
+  .filter-btn:hover{color:var(--text)}
+  .filter-btn.active{background:rgba(223,184,76,.14);border-color:var(--gold);color:var(--gold-bright)}
+  .search-wrap{position:relative;flex:0 1 300px;min-width:min(300px,100%)}
+  .search-input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:.9rem;font-family:inherit;outline:none;min-height:44px}
+  .search-input:focus{border-color:var(--gold)}
+  .search-input::placeholder{color:var(--faint)}
+
+  /* Slab cards */
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .card{background:linear-gradient(180deg,var(--surface),var(--bg2));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;text-align:left;color:inherit;width:100%}
+  .card:hover{transform:translateY(-4px);border-color:var(--gold-border);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .card[hidden]{display:none}
+
+  /* Designed slab frame (swap in real slab photo via .slab-photo) */
+  .slab{position:relative;aspect-ratio:3/5;padding:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+  .slab::before{content:"";position:absolute;inset:0;background:var(--slab-bg,radial-gradient(circle at 50% 30%,#1f2433,#090a0e))}
+  .slab::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.055) 45%,transparent 60%)}
+  .slab-inner{position:relative;z-index:1;border:1px solid rgba(255,255,255,.14);border-radius:10px;flex:1;display:flex;flex-direction:column;overflow:hidden;background:rgba(0,0,0,.22)}
+  .slab-label{background:#f4f1ea;color:#14161c;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid #c8102e}
+  .slab-label .lab-set{font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
+  .slab-label .lab-cert{font-family:"IBM Plex Mono",monospace;font-size:.62rem;color:#555a66;margin-top:2px}
+  .slab-label .lab-grade{text-align:right;line-height:1.05;flex:none}
+  .slab-label .lab-grade b{font-size:1.25rem;font-weight:900;letter-spacing:.01em}
+  .slab-label .lab-grade span{display:block;font-size:.56rem;font-weight:700;letter-spacing:.12em;color:#555a66}
+  .slab-art{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;position:relative}
+  .slab-num{position:absolute;top:6px;right:12px;font-size:3.4rem;font-weight:900;color:rgba(255,255,255,.07);letter-spacing:-.03em;line-height:1}
+  .slab-player{font-size:1.55rem;font-weight:900;letter-spacing:.01em;line-height:1.08;text-transform:uppercase}
+  .slab-setline{color:var(--gold-bright);font-size:.8rem;font-weight:600;margin-top:6px}
+  .slab-photo-note{margin-top:12px;display:inline-flex;align-self:flex-start;font-size:.68rem;font-weight:600;letter-spacing:.05em;color:var(--muted);border:1px solid var(--border);background:rgba(6,7,10,.55);padding:4px 9px;border-radius:999px}
+  .slab-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+  .card-body{padding:18px;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .card-cat{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-weight:700;margin-bottom:5px}
+  .card-title{font-size:.98rem;font-weight:700;line-height:1.35}
+  .card-cert{font-family:"IBM Plex Mono",monospace;font-size:.76rem;color:var(--muted);margin-top:6px}
+  .card-price{font-size:.84rem;color:var(--gold-bright);font-weight:600;margin-top:9px}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .empty{border:1px dashed var(--border);border-radius:var(--radius);padding:44px 24px;text-align:center;color:var(--muted)}
+  .empty b{color:var(--text);display:block;font-size:1.05rem;margin-bottom:6px}
+  .empty[hidden]{display:none}
+
+  /* Steps + sourcing */
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .step-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px}
+  .step-num{display:inline-block;color:var(--gold-bright);background:rgba(223,184,76,.1);border:1px solid var(--gold-border);font-weight:800;font-size:.7rem;letter-spacing:.12em;padding:5px 10px;border-radius:6px;margin-bottom:14px}
+  .step-box h3{font-size:1.06rem;margin-bottom:8px}
+  .step-box p{color:var(--muted);font-size:.92rem}
+  .cta-panel{background:linear-gradient(135deg,rgba(223,184,76,.13),rgba(18,21,30,.97) 55%);border:1px solid var(--gold-border);border-radius:18px;padding:38px 34px;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .cta-panel h3{font-size:clamp(1.3rem,2.6vw,1.55rem);margin-bottom:8px;letter-spacing:-.01em}
+  .cta-panel p{color:var(--muted);max-width:600px;font-size:.96rem}
+  .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  /* Modal */
+  .modal-backdrop{position:fixed;inset:0;background:rgba(4,5,8,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;overflow-y:auto}
+  .modal-backdrop.open{display:flex}
+  .modal{background:var(--surface);border:1px solid var(--gold-border);border-radius:18px;max-width:800px;width:100%;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.7);display:grid;grid-template-columns:.92fr 1.08fr;margin:auto}
+  .modal .slab{border-bottom:none;border-right:1px solid var(--border);aspect-ratio:3/5;align-self:start}
+  .modal-body{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+  .modal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .modal-top h3{font-size:1.22rem;line-height:1.3;letter-spacing:-.01em}
+  .close-btn{background:transparent;border:1px solid var(--border);color:var(--muted);width:40px;height:40px;flex:none;border-radius:9px;cursor:pointer;font-size:1rem}
+  .close-btn:hover{border-color:var(--gold);color:var(--text)}
+  .cert-pill{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border:1px solid var(--border);padding:8px 8px 8px 13px;border-radius:10px;font-size:.82rem;color:var(--muted);margin-top:14px;font-family:"IBM Plex Mono",monospace}
+  .cert-pill .btn{min-height:36px;padding:6px 12px}
+  .field-label{font-size:.78rem;color:var(--muted);font-weight:600;margin-bottom:8px}
+  .intent-row{display:flex;gap:8px;flex-wrap:wrap}
+  .intent-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:9px 15px;border-radius:9px;font-size:.83rem;font-weight:600;cursor:pointer;min-height:42px}
+  .intent-btn.active{border-color:var(--gold);color:var(--gold-bright);background:rgba(223,184,76,.12)}
+  .offer-row{display:none;align-items:center;gap:8px;margin-top:12px}
+  .offer-row.show{display:flex}
+  .offer-row label{font-size:.85rem;color:var(--muted)}
+  .offer-input{background:#0a0c10;border:1px solid var(--border);color:var(--text);border-radius:9px;padding:10px 12px;font-size:.95rem;font-family:"IBM Plex Mono",monospace;width:150px;outline:none;min-height:44px}
+  .offer-input:focus{border-color:var(--gold)}
+  .dm-preview{background:#0a0c10;border:1px solid var(--border);border-radius:10px;padding:13px 14px;font-size:.87rem;margin-top:12px;line-height:1.55}
+  .modal-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .modal-cta .btn{flex:1}
+
+  footer{padding:36px 0 44px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .footer-brand{display:inline-flex;align-items:center;gap:10px}
+  .footer-brand img{width:28px;height:28px;border-radius:7px;object-fit:contain;background:#000}
+  footer a{padding:10px 4px}
+  footer a:hover{color:var(--gold-bright)}
+
+  .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--surface2);border:1px solid var(--gold-border);color:var(--text);padding:11px 18px;border-radius:999px;font-size:.87rem;font-weight:600;opacity:0;pointer-events:none;transition:.22s ease;z-index:60;box-shadow:0 16px 40px rgba(0,0,0,.55);max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1080px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media (max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:1fr}}
+  @media (max-width:840px){
+    .hero{padding:44px 0}
+    .hero-grid{grid-template-columns:1fr;gap:32px}
+    .hero-emblem-card{max-width:400px}
+    .modal{grid-template-columns:1fr}
+    .modal .slab{border-right:none;border-bottom:1px solid var(--border);min-height:0;aspect-ratio:3/5}
+    .nav-links a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .container{padding:0 18px}
+    section{padding:48px 0}
+    .grid{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .metric-val{font-size:.86rem}.metric-lbl{font-size:.72rem}
+    .search-wrap{flex:1 1 100%}
+    .nav{flex-wrap:nowrap}
+    .brand{gap:9px}
+    .brand-logo{width:38px;height:38px}
+    .brand-name{font-size:.86rem;letter-spacing:.1em}
+    .brand-tag{font-size:.55rem;letter-spacing:.13em}
+    .nav-links a.btn{padding:9px 12px;font-size:.78rem;white-space:nowrap}
+    .hero-actions{flex-direction:column}
+    .hero-actions .btn{width:100%}
+    .cta-panel{padding:28px 22px}
+    .cta-actions,.cta-actions .btn{width:100%}
+    .modal-body{padding:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important}
+    .card:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="LowPopSlabs home">
+      <img class="brand-logo" src="lowpop-small-logo-v2.png" alt="LowPopSlabs emblem" />
+      <span class="brand-text">
+        <span class="brand-name">LOWPOPSLABS</span>
+        <span class="brand-tag">Private Graded Vault</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#showcase">Vault Showcase</a>
+      <a href="#how">How Deals Work</a>
+      <a href="#sourcing">Private Sourcing</a>
+      <a class="btn btn-gold btn-sm" href="https://www.instagram.com/lowpopslabs/" target="_blank" rel="noopener">DM @lowpopslabs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="container">
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="pill">BUYING · SELLING · PRIVATE SOURCING</div>
+        <h1>Curated <span>low-pop slabs</span> for serious collectors.</h1>
+        <p class="hero-copy">
+          LowPopSlabs deals in authenticated graded grails across Pokémon, Basketball, Football,
+          Baseball, and One Piece. No fixed retail markups — inspect a slab below and message
+          <strong>@lowpopslabs</strong> on Instagram to negotiate directly.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="https://www.instagram.com/lowpopslabs/" target="_blank" rel="noopener">DM @lowpopslabs on Instagram</a>
+          <a class="btn btn-outline" href="#showcase">Explore the vault</a>
+        </div>
+        <div class="metrics">
+          <div><div class="metric-val">100% graded</div><div class="metric-lbl">Authenticated, cert-verifiable slabs</div></div>
+          <div><div class="metric-val">Direct offers</div><div class="metric-lbl">Negotiated collector-to-collector</div></div>
+          <div><div class="metric-val">Insured shipping</div><div class="metric-lbl">Tracked, slab-safe packaging</div></div>
+        </div>
+      </div>
+      <div class="hero-emblem-card">
+        <img class="hero-emblem" src="asset-1.png" alt="LowPopSlabs gold slab emblem" />
+        <div class="emblem-title">LOWPOPSLABS</div>
+        <p class="emblem-sub">High-eye-appeal slabs, custom grail hunts, and collector-to-collector pricing.</p>
+        <div class="emblem-tags"><span>Pokémon</span><span>NBA</span><span>NFL</span><span>MLB</span><span>One Piece</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="showcase">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Vault inventory</div>
+        <h2>Featured graded showcase</h2>
+        <p class="section-sub">Tap any slab to inspect its cert details and build a one-tap Instagram DM — ask for the best price, or make an offer.</p>
+      </div>
+      <div class="count" id="result-count" aria-live="polite"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filters" id="filter-bar" role="group" aria-label="Filter by category">
+        <button class="filter-btn active" data-filter="all" type="button" id="filter-all">All Slabs</button>
+        <button class="filter-btn" data-filter="pokemon" type="button">Pokémon</button>
+        <button class="filter-btn" data-filter="football" type="button">Football</button>
+        <button class="filter-btn" data-filter="baseball" type="button">Baseball</button>
+        <button class="filter-btn" data-filter="basketball" type="button">Basketball</button>
+        <button class="filter-btn" data-filter="onepiece" type="button">One Piece</button>
+      </div>
+      <div class="search-wrap">
+        <input class="search-input" id="slab-search" type="search" placeholder="Search player, set, or cert #…" aria-label="Search slabs by player, set, or cert number" />
+      </div>
+    </div>
+
+    <div class="grid" id="slab-grid"></div>
+    <div class="empty" id="empty-state" hidden>
+      <b>No slabs match that search</b>
+      Try a player name, a set, or a cert number — or DM @lowpopslabs and ask what's in the vault.
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-head">
+      <div>
+        <div class="section-kicker">Collector-first process</div>
+        <h2>How deals work</h2>
+        <p class="section-sub">Transparent comps, close-up slab photos on request, and direct negotiation with zero marketplace bloat.</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-box">
+        <div class="step-num">01 · INSPECT &amp; VERIFY</div>
+        <h3>Pick a slab, check the cert</h3>
+        <p>Browse the featured slabs or tap Inspect on any card to copy its PSA cert number and verify it before you talk price.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">02 · NEGOTIATE IN DMs</div>
+        <h3>Message @lowpopslabs directly</h3>
+        <p>Ask for our best price or send your offer on Instagram — we lock in the total and shipping terms on the spot.</p>
+      </div>
+      <div class="step-box">
+        <div class="step-num">03 · PROTECTED DELIVERY</div>
+        <h3>Settle, then tracked shipping</h3>
+        <p>Once a deal is agreed, your slab ships in protective, slab-safe packaging with full tracking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sourcing" style="border-bottom:none">
+    <div class="cta-panel">
+      <div>
+        <div class="section-kicker">Private sourcing &amp; trades</div>
+        <h3>Chasing a specific low-pop grail — or moving slabs?</h3>
+        <p>Send @lowpopslabs your want list (player, year, parallel, target grade), or tell us what you're looking to sell or trade. If it's out there, we'll hunt it down.</p>
+      </div>
+      <div class="cta-actions">
+        <button class="btn btn-outline" id="copy-wantlist" type="button">Copy want-list DM</button>
+        <a class="btn btn-gold" href="https://www.instagram.com/lowpopslabs/" target="_blank" rel="noopener">DM @lowpopslabs</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="container">
+  <div class="footer-brand">
+    <img src="asset-2.png" alt="LowPopSlabs logo" />
+    <span>© 2026 LowPopSlabs · Authenticated graded slabs</span>
+  </div>
+  <a href="https://www.instagram.com/lowpopslabs/" target="_blank" rel="noopener">Instagram: @lowpopslabs</a>
+</footer>
+
+<!-- Slab inspection modal -->
+<div class="modal-backdrop" id="slab-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div id="modal-slab"></div>
+    <div class="modal-body">
+      <div>
+        <div class="modal-top">
+          <div>
+            <div class="card-cat" id="modal-grade"></div>
+            <h3 id="modal-title"></h3>
+          </div>
+          <button class="close-btn" id="modal-close" type="button" aria-label="Close">✕</button>
+        </div>
+        <div class="cert-pill">
+          <span id="modal-cert"></span>
+          <button class="btn btn-outline btn-sm" id="copy-cert-btn" type="button">Copy cert</button>
+        </div>
+        <div style="margin-top:20px">
+          <div class="field-label">Choose your inquiry</div>
+          <div class="intent-row" id="intent-row">
+            <button class="intent-btn active" data-intent="price" type="button">Ask Best Price</button>
+            <button class="intent-btn" data-intent="offer" type="button">Make an Offer</button>
+          </div>
+          <div class="offer-row" id="offer-row">
+            <label for="offer-amount">Your offer</label>
+            <input class="offer-input" id="offer-amount" type="text" inputmode="decimal" placeholder="$ 0" aria-label="Your offer amount in dollars" />
+          </div>
+          <div class="dm-preview" id="dm-preview"></div>
+        </div>
+      </div>
+      <div class="modal-cta">
+        <button class="btn btn-outline" id="copy-dm-btn" type="button">Copy DM message</button>
+        <a class="btn btn-gold" id="open-ig-btn" href="https://www.instagram.com/lowpopslabs/" target="_blank" rel="noopener">Copy &amp; open Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  var IG = "https://www.instagram.com/lowpopslabs/";
+
+  /* Featured inventory. To use a real slab photo, drop the file in assets/
+     and set photo: "assets/your-file.jpg" on that slab. */
+  var SLABS = [
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Charizard",
+      title:"1999 Pokémon Base Set Charizard Holo", setline:"Base Set · Holo",
+      labelSet:"1999 Pokémon Game — Charizard Holo", grade:"PSA 8", gradeWord:"NM-MT", gradeNum:"8",
+      cardnum:"#4", cert:"46721747", photo:"1999-pok-mon-base-set-charizard-holo-46721747.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Patrick Mahomes II",
+      title:"2022 Donruss Optic Patrick Mahomes II Downtown Black Pandora", setline:"Donruss Optic · Downtown Black Pandora",
+      labelSet:"2022 Donruss Optic — Mahomes II Downtown", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#DTPM", cert:"96589931", photo:"2022-donruss-optic-patrick-mahomes-ii-downtown-black-pandora-96589931.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Shohei Ohtani",
+      title:"2018 Topps Update Shohei Ohtani Rookie Debut", setline:"Topps Update · Rookie Debut",
+      labelSet:"2018 Topps Update — Ohtani Rookie Debut", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#US285", cert:"141216850", photo:"2018-topps-update-shohei-ohtani-rookie-debut-141216850.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Kobe Bryant",
+      title:"1996 Bowman's Best Kobe Bryant Atomic Refractor RC", setline:"Bowman's Best · Atomic Refractor RC",
+      labelSet:"1996 Bowman's Best — Kobe Bryant Atomic Refractor", grade:"PSA 9", gradeWord:"MINT", gradeNum:"9",
+      cardnum:"#R23", cert:"59472958", photo:"1996-bowman-s-best-kobe-bryant-atomic-refractor-rc-59472958.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Monkey D. Luffy",
+      title:"2023 One Piece JPN Monkey D. Luffy OP05 Alternate Art", setline:"OP05 · Alternate Art (JPN)",
+      labelSet:"2023 One Piece JPN — Luffy OP05 Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#119", cert:"86895487", photo:"2023-one-piece-jpn-monkey-d-luffy-op05-alternate-art-86895487.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Anthony Edwards",
+      title:"2020-21 Panini Prizm Anthony Edwards Green Prizm RC", setline:"Prizm · Green Prizm RC",
+      labelSet:"2020-21 Prizm — Edwards Green RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#258", cert:"72460563", photo:"2020-21-panini-prizm-anthony-edwards-green-prizm-rc-72460563.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Shai Gilgeous-Alexander",
+      title:"2018 Panini Prizm Shai Gilgeous-Alexander Silver Prizm RC", setline:"Prizm · Silver Prizm RC",
+      labelSet:"2018 Prizm — Gilgeous-Alexander Silver RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#184", cert:"46740518", photo:"2018-panini-prizm-shai-gilgeous-alexander-silver-prizm-rc-46740518.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #1c3550, #080f18 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Glaceon VMAX",
+      title:"Glaceon VMAX Evolving Skies Alternate Art", setline:"Evolving Skies · Alternate Art",
+      labelSet:"Evolving Skies — Glaceon VMAX Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"209/203", cert:"108958817", photo:"glaceon-vmax-evolving-skies-alternate-art-108958817.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16384a, #07121a 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Paul Skenes",
+      title:"2024 Topps Update Paul Skenes Gold Rainbow Foil RC", setline:"Topps Update · Gold Rainbow Foil RC",
+      labelSet:"2024 Topps Update — Skenes Gold Rainbow Foil", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#US100", cert:"144692129", photo:"2024-topps-update-paul-skenes-gold-rainbow-foil-rc-144692129.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a3a14, #171106 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Alakazam ex",
+      title:"Alakazam ex Scarlet & Violet 151 Special Illustration Rare", setline:"SV 151 · Special Illustration Rare",
+      labelSet:"SV 151 — Alakazam ex SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"201/165", cert:"174410188", photo:"alakazam-ex-scarlet-violet-151-special-illustration-rare-174410188.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a3414, #171006 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Edward Newgate",
+      title:"Edward Newgate OP10 Special Alternate Art (ENG)", setline:"OP10 Royal Blood · Special Alt Art ENG",
+      labelSet:"OP10 — Newgate Special Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP10-002", cert:"157496964", photo:"edward-newgate-op10-special-alternate-art-eng-157496964.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d2c14, #120c06 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Kuzan",
+      title:"Kuzan OP16 Manga Alternate Art (ENG)", setline:"OP16 · Manga Alt Art ENG",
+      labelSet:"OP16 — Kuzan Manga Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP16-063", cert:"173762661", photo:"kuzan-op16-manga-alternate-art-eng-173762661.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #14384a, #06121a 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Giannis Antetokounmpo",
+      title:"2013-14 Panini Prizm Giannis Antetokounmpo RC", setline:"Prizm · Rookie Card",
+      labelSet:"2013-14 Prizm — Antetokounmpo RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#290", cert:"114156567", photo:"2013-14-panini-prizm-giannis-antetokounmpo-rc-114156567.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Anthony Edwards",
+      title:"2020-21 Panini Prizm Anthony Edwards Silver Prizm RC", setline:"Prizm · Silver Prizm RC",
+      labelSet:"2020-21 Prizm — Edwards Silver RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#258", cert:"95472252", photo:"2020-21-panini-prizm-anthony-edwards-silver-prizm-rc-95472252.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #1c3550, #080f18 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Monkey D. Luffy",
+      title:"Monkey D. Luffy OP12 King of Pirates 3rd Anniversary (JPN)", setline:"OP12 · 3rd Anniversary JPN",
+      labelSet:"OP12 — Luffy King of Pirates JPN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP12-079", cert:"159482902", photo:"monkey-d-luffy-op12-king-of-pirates-3rd-anniversary-jpn-159482902.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Josh Allen",
+      title:"2018 Donruss Optic Josh Allen Rated Rookie", setline:"Donruss Optic · Rated Rookie",
+      labelSet:"2018 Donruss Optic — Allen Rated Rookie", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#154", cert:"54225135", photo:"2018-donruss-optic-josh-allen-rated-rookie-54225135.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Dracule Mihawk",
+      title:"Dracule Mihawk OP14 Manga Alternate Art (ENG)", setline:"OP14 · Manga Alt Art ENG",
+      labelSet:"OP14 — Mihawk Manga Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP14-119", cert:"155997755", photo:"dracule-mihawk-op14-manga-alternate-art-eng-155997755.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Latias ex",
+      title:"Latias ex Surging Sparks Special Illustration Rare", setline:"Surging Sparks · Special Illustration Rare",
+      labelSet:"Surging Sparks — Latias ex SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"239/191", cert:"163347500", photo:"latias-ex-surging-sparks-special-illustration-rare-163347500.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c2c, #170810 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Enel",
+      title:"Enel OP15 Manga Alternate Art (ENG)", setline:"OP15 · Manga Alt Art ENG",
+      labelSet:"OP15 — Enel Manga Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP15-118", cert:"160821593", photo:"enel-op15-manga-alternate-art-eng-160821593.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #1c3550, #080f18 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Shai Gilgeous-Alexander",
+      title:"2018 Panini Prizm Shai Gilgeous-Alexander Pink Ice RC", setline:"Prizm · Pink Ice RC",
+      labelSet:"2018 Prizm — Gilgeous-Alexander Pink Ice RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#184", cert:"73954913", photo:"2018-panini-prizm-shai-gilgeous-alexander-pink-ice-rc-73954913.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c38, #170812 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Pikachu ex",
+      title:"Pikachu ex Surging Sparks Hyper Rare", setline:"Surging Sparks · Hyper Rare",
+      labelSet:"Surging Sparks — Pikachu ex Hyper Rare", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"247/191", cert:"164376236", photo:"pikachu-ex-surging-sparks-hyper-rare-164376236.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a3a14, #171106 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Lamar Jackson",
+      title:"2018 Panini Prizm Lamar Jackson RC", setline:"Prizm · Rookie Card",
+      labelSet:"2018 Prizm — Jackson RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#212", cert:"46784886", photo:"2018-panini-prizm-lamar-jackson-rc-46784886.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Espeon VMAX",
+      title:"Espeon VMAX Fusion Strike Alternate Art", setline:"Fusion Strike · Alternate Art",
+      labelSet:"Fusion Strike — Espeon VMAX Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"270/264", cert:"73139520", photo:"espeon-vmax-fusion-strike-alternate-art-73139520.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1c4a, #12071a 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Koby",
+      title:"Koby OP15 Manga Alternate Art (ENG)", setline:"OP15 · Manga Alt Art ENG",
+      labelSet:"OP15 — Koby Manga Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP15-044", cert:"164961151", photo:"koby-op15-manga-alternate-art-eng-164961151.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Mew VMAX",
+      title:"Mew VMAX Fusion Strike Secret Rare", setline:"Fusion Strike · Secret Rare",
+      labelSet:"2021 Pokémon SWSH — Mew VMAX Fusion Strike Secret", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"269/264", cert:"92995808", photo:"mew-vmax-fusion-strike-secret-rare-92995808.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c38, #170812 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Aaron Judge",
+      title:"2017 Topps Chrome Aaron Judge Catching RC", setline:"Topps Chrome · Catching RC",
+      labelSet:"2017 Topps Chrome — Judge Catching RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#169", cert:"75166262", photo:"2017-topps-chrome-aaron-judge-catching-rc-75166262.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Fernando Tatis Jr.",
+      title:"2019 Topps Chrome Sapphire Fernando Tatis Jr. RC", setline:"Topps Chrome Sapphire · Rookie Card",
+      labelSet:"2019 Topps Chrome Sapphire — Tatis Jr. RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#410", cert:"55746985", photo:"2019-topps-chrome-sapphire-fernando-tatis-jr-rc-55746985.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #14384a, #06121a 72%)" }
+    ,
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Victor Wembanyama",
+      title:"2023-24 Panini Prizm Victor Wembanyama RC", setline:"Prizm · Rookie Card",
+      labelSet:"2023 Prizm — Wembanyama RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#136", cert:"92333302", photo:"2023-24-panini-prizm-victor-wembanyama-rc-92333302.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #1c3550, #080f18 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Luka Doncic",
+      title:"2018 Panini Prizm Luka Doncic RC", setline:"Prizm · Rookie Card",
+      labelSet:"2018 Panini Prizm — Doncic RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#280", cert:"42988375", photo:"2018-panini-prizm-luka-doncic-rc-42988375.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"LeBron James",
+      title:"2003 Topps Chrome LeBron James RC", setline:"Topps Chrome · Rookie Card",
+      labelSet:"2003 Topps Chrome — James RC", grade:"PSA 9", gradeWord:"MINT", gradeNum:"9",
+      cardnum:"#111", cert:"100793580", photo:"2003-topps-chrome-lebron-james-rc-100793580.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Stephen Curry",
+      title:"2009 Topps Stephen Curry RC", setline:"Topps · Rookie Card",
+      labelSet:"2009 Topps — Curry RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#321", cert:"27433170", photo:"2009-topps-stephen-curry-rc-27433170.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #14384a, #06121a 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Jayson Tatum",
+      title:"2017 Panini Prizm Jayson Tatum Blue Prizm RC", setline:"Prizm · Blue Prizm RC",
+      labelSet:"2017 Panini Prizm — Tatum Blue RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#16", cert:"57459406", photo:"2017-panini-prizm-jayson-tatum-blue-prizm-rc-57459406.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Nikola Jokic",
+      title:"2015 Panini Prizm Nikola Jokic RC", setline:"Prizm · Rookie Card",
+      labelSet:"2015 Panini Prizm — Jokic RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#335", cert:"93781271", photo:"2015-panini-prizm-nikola-jokic-rc-93781271.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #1c3550, #080f18 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Joe Burrow",
+      title:"2020 Panini Prizm Joe Burrow Red White Blue Prizm RC", setline:"Prizm · Red/White/Blue RC",
+      labelSet:"2020 Panini Prizm — Burrow RWB RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#307", cert:"89136526", photo:"2020-panini-prizm-joe-burrow-red-white-blue-prizm-rc-89136526.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"C.J. Stroud",
+      title:"2023 Panini Prizm C.J. Stroud Purple Wave RC", setline:"Prizm · Purple Wave RC",
+      labelSet:"2023 Prizm — Stroud Purple Wave RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#339", cert:"92720060", photo:"2023-panini-prizm-c-j-stroud-purple-wave-rc-92720060.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Jayden Daniels",
+      title:"2024 Panini Prizm Jayden Daniels Red White Blue Prizm RC", setline:"Prizm · Red/White/Blue RC",
+      labelSet:"2024 Prizm — Daniels RWB RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#347", cert:"110580823", photo:"2024-panini-prizm-jayden-daniels-red-white-blue-prizm-rc-110580823.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c2c, #170810 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Patrick Mahomes II",
+      title:"2017 Panini Prizm Patrick Mahomes II Silver Prizm RC", setline:"Prizm · Silver Prizm RC",
+      labelSet:"2017 Panini Prizm — Mahomes II Silver RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#269", cert:"97593358", photo:"2017-panini-prizm-patrick-mahomes-ii-silver-prizm-rc-97593358.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Tom Brady",
+      title:"2000 Bowman Chrome Tom Brady Refractor RC", setline:"Bowman Chrome · Refractor RC",
+      labelSet:"2000 Bowman Chrome — Brady Refractor RC", grade:"PSA 9", gradeWord:"MINT", gradeNum:"9",
+      cardnum:"#236", cert:"25269387", photo:"2000-bowman-chrome-tom-brady-refractor-rc-25269387.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" },
+    { cat:"football", catLabel:"NFL Football", player:"Justin Herbert",
+      title:"2020 Panini Prizm Justin Herbert Green Prizm RC", setline:"Prizm · Green Prizm RC",
+      labelSet:"2020 Panini Prizm — Herbert Green RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#325", cert:"62529055", photo:"2020-panini-prizm-justin-herbert-green-prizm-rc-62529055.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Shohei Ohtani",
+      title:"2018 Topps Chrome Shohei Ohtani Blue Wave Refractor RC", setline:"Topps Chrome · Blue Wave Refractor RC",
+      labelSet:"2018 Topps Chrome — Ohtani Blue Wave RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#150", cert:"43338192", photo:"2018-topps-chrome-shohei-ohtani-blue-wave-refractor-rc-43338192.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Juan Soto",
+      title:"2018 Topps Update Juan Soto Batting RC", setline:"Topps Update · Batting RC",
+      labelSet:"2018 Topps Update — Soto Batting RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#US300", cert:"48814956", photo:"2018-topps-update-juan-soto-batting-rc-48814956.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c2c, #170810 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Bobby Witt Jr.",
+      title:"2022 Topps Chrome Update Sapphire Bobby Witt Jr. RC", setline:"Topps Chrome Update Sapphire · RC",
+      labelSet:"2022 Topps Chrome Update Sapphire — Witt Jr. RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#100", cert:"75837984", photo:"2022-topps-chrome-update-sapphire-bobby-witt-jr-rc-75837984.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #14384a, #06121a 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Elly De La Cruz",
+      title:"2024 Topps Chrome Elly De La Cruz Refractor RC", setline:"Topps Chrome · Refractor RC",
+      labelSet:"2024 Topps Chrome — De La Cruz Refractor RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#44", cert:"97081174", photo:"2024-topps-chrome-elly-de-la-cruz-refractor-rc-97081174.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" },
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Mike Trout",
+      title:"2011 Topps Update Mike Trout RC", setline:"Topps Update · Rookie Card",
+      labelSet:"2011 Topps Update — Trout RC", grade:"PSA 9", gradeWord:"MINT", gradeNum:"9",
+      cardnum:"#US175", cert:"82881876", photo:"2011-topps-update-mike-trout-rc-82881876.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c2c, #170810 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Umbreon VMAX",
+      title:"Umbreon VMAX Evolving Skies Alternate Art", setline:"Evolving Skies · Alternate Art",
+      labelSet:"Evolving Skies — Umbreon VMAX Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"215/203", cert:"96502367", photo:"umbreon-vmax-evolving-skies-alternate-art-96502367.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Gengar VMAX",
+      title:"Gengar VMAX Fusion Strike Alternate Art", setline:"Fusion Strike · Alternate Art",
+      labelSet:"Fusion Strike — Gengar VMAX Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"271/264", cert:"125403753", photo:"gengar-vmax-fusion-strike-alternate-art-125403753.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Charizard ex",
+      title:"Charizard ex Scarlet & Violet 151 Special Illustration Rare", setline:"SV 151 · Special Illustration Rare",
+      labelSet:"SV 151 — Charizard ex SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"199/165", cert:"95730097", photo:"charizard-ex-scarlet-violet-151-special-illustration-rare-95730097.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Rayquaza VMAX",
+      title:"Rayquaza VMAX Evolving Skies Alternate Art", setline:"Evolving Skies · Alternate Art",
+      labelSet:"Evolving Skies — Rayquaza VMAX Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"218/203", cert:"68016214", photo:"rayquaza-vmax-evolving-skies-alternate-art-68016214.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Lugia V",
+      title:"Lugia V Silver Tempest Alternate Art", setline:"Silver Tempest · Alternate Art",
+      labelSet:"Silver Tempest — Lugia V Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"186/195", cert:"71208805", photo:"lugia-v-silver-tempest-alternate-art-71208805.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16384a, #07121a 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Giratina V",
+      title:"Giratina V Lost Origin Alternate Art", setline:"Lost Origin · Alternate Art",
+      labelSet:"Lost Origin — Giratina V Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"186/196", cert:"72255936", photo:"giratina-v-lost-origin-alternate-art-72255936.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Shanks",
+      title:"Shanks OP01 Manga Alternate Art (JPN)", setline:"OP01 · Manga Alt Art JPN",
+      labelSet:"OP01 — Shanks Manga Alt Art JPN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP01-120", cert:"96957744", photo:"shanks-op01-manga-alternate-art-jpn-96957744.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1c2c, #170810 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Boa Hancock",
+      title:"Boa Hancock OP07 Manga Alternate Art (ENG)", setline:"OP07 · Manga Alt Art ENG",
+      labelSet:"OP07 — Boa Hancock Manga Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP07-051", cert:"154349858", photo:"boa-hancock-op07-manga-alternate-art-eng-154349858.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Roronoa Zoro",
+      title:"Roronoa Zoro OP06 Manga Alternate Art (ENG)", setline:"OP06 · Manga Alt Art ENG",
+      labelSet:"OP06 — Zoro Manga Alt Art ENG", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP06-118", cert:"92401574", photo:"roronoa-zoro-op06-manga-alternate-art-eng-92401574.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #123d2a, #06120c 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Portgas D. Ace",
+      title:"Portgas D. Ace OP02 Manga Alternate Art (JPN)", setline:"OP02 · Manga Alt Art JPN",
+      labelSet:"OP02 — Ace Manga Alt Art JPN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP02-013", cert:"76569251", photo:"portgas-d-ace-op02-manga-alternate-art-jpn-76569251.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" },
+    { cat:"onepiece", catLabel:"One Piece TCG", player:"Monkey D. Luffy",
+      title:"Monkey D. Luffy OP11 Manga Alternate Art (JPN)", setline:"OP11 · Manga Alt Art JPN",
+      labelSet:"OP11 — Luffy Manga Alt Art JPN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP11-118", cert:"169783621", photo:"monkey-d-luffy-op11-manga-alternate-art-jpn-169783621.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" },
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Mew ex 232/091 Bubble Mew Paldean Fates SIR",
+      title:"Mew ex 232/091 Bubble Mew Paldean Fates SIR", setline:"Mew ex 232/091 Bubble Mew Paldean Fates SIR",
+      labelSet:"Mew ex 232/091 Bubble Mew Paldean Fates SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"232/091", cert:"108777135", photo:"mew-ex-232-091-bubble-mew-paldean-fates-sir-psa-10-108777135.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Monkey D Luffy OP11-118 Manga EN",
+      title:"Monkey D Luffy OP11-118 Manga EN", setline:"Monkey D Luffy OP11-118 Manga EN",
+      labelSet:"Monkey D Luffy OP11-118 Manga EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP11-118", cert:"133736051", photo:"monkey-d-luffy-op11-118-manga-en-psa-10-133736051.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Blastoise",
+      title:"Blastoise 1999 Base Set #2 Holo Unlimited", setline:"Blastoise 1999 Base Set #2 Holo Unlimited",
+      labelSet:"Blastoise 1999 Base Set #2 Holo Unlimited", grade:"PSA 9", gradeWord:"MINT", gradeNum:"9",
+      cardnum:"#2", cert:"25591660", photo:"blastoise-1999-base-set-2-holo-unlimited-psa-9-25591660.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Sylveon VMAX 212/203 Evolving Skies Alt Art",
+      title:"Sylveon VMAX 212/203 Evolving Skies Alt Art", setline:"Sylveon VMAX 212/203 Evolving Skies Alt Art",
+      labelSet:"Sylveon VMAX 212/203 Evolving Skies Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"212/203", cert:"64136840", photo:"sylveon-vmax-212-203-evolving-skies-alt-art-psa-10-64136840.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Leafeon VMAX 205/203 Evolving Skies Alt Art",
+      title:"Leafeon VMAX 205/203 Evolving Skies Alt Art", setline:"Leafeon VMAX 205/203 Evolving Skies Alt Art",
+      labelSet:"Leafeon VMAX 205/203 Evolving Skies Alt Art", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"205/203", cert:"91648644", photo:"leafeon-vmax-205-203-evolving-skies-alt-art-psa-10-91648644.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Charizard ex 234/091 Paldean Fates SIR",
+      title:"Charizard ex 234/091 Paldean Fates SIR", setline:"Charizard ex 234/091 Paldean Fates SIR",
+      labelSet:"Charizard ex 234/091 Paldean Fates SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"234/091", cert:"88757872", photo:"charizard-ex-234-091-paldean-fates-sir-psa-10-88757872.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Pikachu ex 238/191 Surging Sparks SIR",
+      title:"Pikachu ex 238/191 Surging Sparks SIR", setline:"Pikachu ex 238/191 Surging Sparks SIR",
+      labelSet:"Pikachu ex 238/191 Surging Sparks SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"238/191", cert:"100631648", photo:"pikachu-ex-238-191-surging-sparks-sir-psa-10-100631648.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Greninja ex 214/167 Twilight Masquerade SIR",
+      title:"Greninja ex 214/167 Twilight Masquerade SIR", setline:"Greninja ex 214/167 Twilight Masquerade SIR",
+      labelSet:"Greninja ex 214/167 Twilight Masquerade SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"214/167", cert:"101252118", photo:"greninja-ex-214-167-twilight-masquerade-sir-psa-10-101252118.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Gardevoir ex 245/198 Scarlet Violet SIR",
+      title:"Gardevoir ex 245/198 Scarlet Violet SIR", setline:"Gardevoir ex 245/198 Scarlet Violet SIR",
+      labelSet:"Gardevoir ex 245/198 Scarlet Violet SIR", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"245/198", cert:"86459749", photo:"gardevoir-ex-245-198-scarlet-violet-sir-psa-10-86459749.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"pokemon", catLabel:"Pokémon TCG", player:"Venusaur",
+      title:"Venusaur 1999 Base Set #15 Holo Unlimited", setline:"Venusaur 1999 Base Set #15 Holo Unlimited",
+      labelSet:"Venusaur 1999 Base Set #15 Holo Unlimited", grade:"PSA 9", gradeWord:"MINT", gradeNum:"9",
+      cardnum:"#15", cert:"50711844", photo:"venusaur-1999-base-set-15-holo-unlimited-psa-9-50711844.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a2c14, #140b06 72%)" }
+    ,
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Jayson Tatum",
+      title:"Jayson Tatum 2017 Prizm Silver #16 RC", setline:"Jayson Tatum 2017 Prizm Silver #16 RC",
+      labelSet:"Jayson Tatum 2017 Prizm Silver #16 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#16", cert:"87797706", photo:"jayson-tatum-2017-prizm-silver-16-rc-psa-10-87797706.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" }
+    ,
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Paolo Banchero",
+      title:"Paolo Banchero 2022 Prizm Silver #249 RC", setline:"Paolo Banchero 2022 Prizm Silver #249 RC",
+      labelSet:"Paolo Banchero 2022 Prizm Silver #249 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#249", cert:"85344096", photo:"paolo-banchero-2022-prizm-silver-249-rc-psa-10-85344096.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" }
+    ,
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Jalen Brunson",
+      title:"Jalen Brunson 2018 Prizm Silver #250 RC", setline:"Jalen Brunson 2018 Prizm Silver #250 RC",
+      labelSet:"Jalen Brunson 2018 Prizm Silver #250 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#250", cert:"44312498", photo:"jalen-brunson-2018-prizm-silver-250-rc-psa-10-44312498.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" }
+    ,
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Anthony Edwards",
+      title:"Anthony Edwards 2020 Donruss Optic Holo #151", setline:"Anthony Edwards 2020 Donruss Optic Holo #151",
+      labelSet:"Anthony Edwards 2020 Donruss Optic Holo #151", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#151", cert:"86729259", photo:"anthony-edwards-2020-donruss-optic-holo-151-psa-10-86729259.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" }
+    ,
+    { cat:"basketball", catLabel:"NBA Basketball", player:"Tyrese Haliburton",
+      title:"Tyrese Haliburton 2020 Prizm Silver #262 RC", setline:"Tyrese Haliburton 2020 Prizm Silver #262 RC",
+      labelSet:"Tyrese Haliburton 2020 Prizm Silver #262 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#262", cert:"66119511", photo:"tyrese-haliburton-2020-prizm-silver-262-rc-psa-10-66119511.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #33255c, #0d0919 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Josh Allen",
+      title:"Josh Allen 2018 Prizm Red White Blue #205 RC", setline:"Josh Allen 2018 Prizm Red White Blue #205 RC",
+      labelSet:"Josh Allen 2018 Prizm Red White Blue #205 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#205", cert:"43415451", photo:"josh-allen-2018-prizm-red-white-blue-205-rc-psa-10-43415451.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Josh Allen",
+      title:"Josh Allen 2018 Prizm #205 RC", setline:"Josh Allen 2018 Prizm #205 RC",
+      labelSet:"Josh Allen 2018 Prizm #205 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#205", cert:"59444242", photo:"josh-allen-2018-prizm-205-rc-psa-10-59444242.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Josh Allen",
+      title:"Josh Allen 2018 Select Premier Silver #139 RC", setline:"Josh Allen 2018 Select Premier Silver #139 RC",
+      labelSet:"Josh Allen 2018 Select Premier Silver #139 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#139", cert:"68012810", photo:"josh-allen-2018-select-premier-silver-139-rc-psa-10-68012810.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Joe Burrow",
+      title:"Joe Burrow 2020 Donruss Optic Holo #151 RC", setline:"Joe Burrow 2020 Donruss Optic Holo #151 RC",
+      labelSet:"Joe Burrow 2020 Donruss Optic Holo #151 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#151", cert:"74498061", photo:"joe-burrow-2020-donruss-optic-holo-151-rc-psa-10-74498061.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Joe Burrow",
+      title:"Joe Burrow 2020 Prizm Silver #307 RC", setline:"Joe Burrow 2020 Prizm Silver #307 RC",
+      labelSet:"Joe Burrow 2020 Prizm Silver #307 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#307", cert:"68030762", photo:"joe-burrow-2020-prizm-silver-307-rc-psa-10-68030762.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Justin Herbert",
+      title:"Justin Herbert 2020 Prizm Silver #325 RC", setline:"Justin Herbert 2020 Prizm Silver #325 RC",
+      labelSet:"Justin Herbert 2020 Prizm Silver #325 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#325", cert:"158968134", photo:"justin-herbert-2020-prizm-silver-325-rc-psa-10-158968134.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Jalen Hurts",
+      title:"Jalen Hurts 2020 Prizm Silver #343 RC", setline:"Jalen Hurts 2020 Prizm Silver #343 RC",
+      labelSet:"Jalen Hurts 2020 Prizm Silver #343 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#343", cert:"56732758", photo:"jalen-hurts-2020-prizm-silver-343-rc-psa-10-56732758.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"CJ Stroud",
+      title:"CJ Stroud 2023 Prizm Silver #339 RC", setline:"CJ Stroud 2023 Prizm Silver #339 RC",
+      labelSet:"CJ Stroud 2023 Prizm Silver #339 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#339", cert:"105185022", photo:"cj-stroud-2023-prizm-silver-339-rc-psa-10-105185022.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Jayden Daniels",
+      title:"Jayden Daniels 2024 Prizm Silver #347 RC", setline:"Jayden Daniels 2024 Prizm Silver #347 RC",
+      labelSet:"Jayden Daniels 2024 Prizm Silver #347 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#347", cert:"112678036", photo:"jayden-daniels-2024-prizm-silver-347-rc-psa-10-112678036.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Caleb Williams",
+      title:"Caleb Williams 2024 Prizm Silver #301 RC", setline:"Caleb Williams 2024 Prizm Silver #301 RC",
+      labelSet:"Caleb Williams 2024 Prizm Silver #301 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#301", cert:"149981545", photo:"caleb-williams-2024-prizm-silver-301-rc-psa-10-149981545.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Brock Purdy",
+      title:"Brock Purdy 2022 Prizm Silver #353 RC", setline:"Brock Purdy 2022 Prizm Silver #353 RC",
+      labelSet:"Brock Purdy 2022 Prizm Silver #353 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#353", cert:"75897830", photo:"brock-purdy-2022-prizm-silver-353-rc-psa-10-75897830.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"football", catLabel:"NFL Football", player:"Brock Purdy",
+      title:"Brock Purdy 2022 Prizm #353 RC", setline:"Brock Purdy 2022 Prizm #353 RC",
+      labelSet:"Brock Purdy 2022 Prizm #353 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#353", cert:"86097924", photo:"brock-purdy-2022-prizm-353-rc-psa-10-86097924.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #3d1420, #10060a 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Elly De La Cruz",
+      title:"Elly De La Cruz 2022 Bowman Sapphire Purple /25", setline:"Elly De La Cruz 2022 Bowman Sapphire Purple /25",
+      labelSet:"Elly De La Cruz 2022 Bowman Sapphire Purple /25", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"", cert:"68918934", photo:"elly-de-la-cruz-2022-bowman-sapphire-purple-25-psa-10-68918934.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Elly De La Cruz",
+      title:"Elly De La Cruz 2022 Bowman Chrome Auto Purple /250", setline:"Elly De La Cruz 2022 Bowman Chrome Auto Purple /250",
+      labelSet:"Elly De La Cruz 2022 Bowman Chrome Auto Purple /250", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"", cert:"69551031", photo:"elly-de-la-cruz-2022-bowman-chrome-auto-purple-250-psa-10-69551031.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Shohei Ohtani",
+      title:"Shohei Ohtani 2018 Topps Chrome Update HMT1 RC", setline:"Shohei Ohtani 2018 Topps Chrome Update HMT1 RC",
+      labelSet:"Shohei Ohtani 2018 Topps Chrome Update HMT1 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"", cert:"74620949", photo:"shohei-ohtani-2018-topps-chrome-update-hmt1-rc-psa-10-74620949.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Aaron Judge",
+      title:"Aaron Judge 2017 Topps Chrome Update HMT40 RC", setline:"Aaron Judge 2017 Topps Chrome Update HMT40 RC",
+      labelSet:"Aaron Judge 2017 Topps Chrome Update HMT40 RC", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"", cert:"105706501", photo:"aaron-judge-2017-topps-chrome-update-hmt40-rc-psa-10-105706501.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Bobby Witt Jr",
+      title:"Bobby Witt Jr 2022 Topps Chrome #221 SP", setline:"Bobby Witt Jr 2022 Topps Chrome #221 SP",
+      labelSet:"Bobby Witt Jr 2022 Topps Chrome #221 SP", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#221", cert:"85024189", photo:"bobby-witt-jr-2022-topps-chrome-221-sp-psa-10-85024189.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Gunnar Henderson",
+      title:"Gunnar Henderson 2023 Topps Chrome Logofractor SP #2", setline:"Gunnar Henderson 2023 Topps Chrome Logofractor SP #2",
+      labelSet:"Gunnar Henderson 2023 Topps Chrome Logofractor SP #2", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#2", cert:"114617794", photo:"gunnar-henderson-2023-topps-chrome-logofractor-sp-2-psa-10-114617794.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"baseball", catLabel:"MLB Baseball", player:"Ronald Acuna Jr",
+      title:"Ronald Acuna Jr 2018 Topps Update Rainbow Foil US250", setline:"Ronald Acuna Jr 2018 Topps Update Rainbow Foil US250",
+      labelSet:"Ronald Acuna Jr 2018 Topps Update Rainbow Foil US250", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"#US250", cert:"43094673", photo:"ronald-acuna-jr-2018-topps-update-rainbow-foil-us250-psa-10-43094673.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #16283f, #070c14 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Sabo OP13-120 Manga EN",
+      title:"Sabo OP13-120 Manga EN", setline:"Sabo OP13-120 Manga EN",
+      labelSet:"Sabo OP13-120 Manga EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP13-120", cert:"172494978", photo:"sabo-op13-120-manga-en-psa-10-172494978.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Sabo OP04-083 Manga EN",
+      title:"Sabo OP04-083 Manga EN", setline:"Sabo OP04-083 Manga EN",
+      labelSet:"Sabo OP04-083 Manga EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP04-083", cert:"141251279", photo:"sabo-op04-083-manga-en-psa-10-141251279.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Trafalgar Law OP10-119 Manga EN",
+      title:"Trafalgar Law OP10-119 Manga EN", setline:"Trafalgar Law OP10-119 Manga EN",
+      labelSet:"Trafalgar Law OP10-119 Manga EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP10-119", cert:"171769806", photo:"trafalgar-law-op10-119-manga-en-psa-10-171769806.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Rebecca OP05-091 SP EN",
+      title:"Rebecca OP05-091 SP EN", setline:"Rebecca OP05-091 SP EN",
+      labelSet:"Rebecca OP05-091 SP EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP05-091", cert:"171108037", photo:"rebecca-op05-091-sp-en-psa-10-171108037.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Uta EB03-061 Manga EN",
+      title:"Uta EB03-061 Manga EN", setline:"Uta EB03-061 Manga EN",
+      labelSet:"Uta EB03-061 Manga EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"EB03-061", cert:"161337308", photo:"uta-eb03-061-manga-en-psa-10-161337308.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Nami OP05-016 SP EN",
+      title:"Nami OP05-016 SP EN", setline:"Nami OP05-016 SP EN",
+      labelSet:"Nami OP05-016 SP EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP05-016", cert:"90740611", photo:"nami-op05-016-sp-en-psa-10-90740611.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+    ,
+    { cat:"onepiece", catLabel:"One Piece", player:"Monkey D Luffy OP05-119 SEC Alt Art EN",
+      title:"Monkey D Luffy OP05-119 SEC Alt Art EN", setline:"Monkey D Luffy OP05-119 SEC Alt Art EN",
+      labelSet:"Monkey D Luffy OP05-119 SEC Alt Art EN", grade:"PSA 10", gradeWord:"GEM MT", gradeNum:"10",
+      cardnum:"OP05-119", cert:"150831933", photo:"monkey-d-luffy-op05-119-sec-alt-art-en-psa-10-150831933.jpg",
+      bg:"radial-gradient(circle at 50% 26%, #4a1638, #140710 72%)" }
+  ];
+
+  function slabFrameHTML(s) {
+    if (s.photo) {
+      return '<div class="slab" style="--slab-bg:' + s.bg + '">' +
+        '<img class="slab-photo" loading="lazy" decoding="async" src="' + s.photo + '" alt="' + s.title + ' ' + s.grade + (s.cert ? ' cert #' + s.cert : '') + '" />' +
+        '</div>';
+    }
+    return '<div class="slab" style="--slab-bg:' + s.bg + '">' +
+      '<div class="slab-inner">' +
+        '<div class="slab-label">' +
+          '<div><div class="lab-set">' + s.labelSet + ' ' + s.cardnum + '</div>' +
+          '<div class="lab-cert">' + (s.cert ? 'CERT #' + s.cert : 'CERT ON REQUEST') + '</div></div>' +
+          '<div class="lab-grade"><span>' + s.gradeWord + '</span><b>' + s.gradeNum + '</b></div>' +
+        '</div>' +
+        '<div class="slab-art">' +
+          '<div class="slab-num">' + s.cardnum + '</div>' +
+          '<div class="slab-player">' + s.player + '</div>' +
+          '<div class="slab-setline">' + s.setline + '</div>' +
+          '<span class="slab-photo-note">DM for slab photos</span>' +
+        '</div>' +
+      '</div></div>';
+  }
+
+  var grid = document.getElementById("slab-grid");
+  SLABS.forEach(function (s, i) {
+    var card = document.createElement("article");
+    card.className = "card";
+    card.tabIndex = 0;
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-label", "Inspect " + s.title + ", " + s.grade);
+    card.dataset.cat = s.cat;
+    card.dataset.index = i;
+    card.dataset.search = (s.title + " " + s.player + " " + s.setline + " " + s.cert + " " + s.cardnum + " " + s.grade + " " + s.catLabel).toLowerCase();
+    card.innerHTML = slabFrameHTML(s) +
+      '<div class="card-body"><div>' +
+        '<div class="card-cat">' + s.catLabel + '</div>' +
+        '<div class="card-title">' + s.title + '</div>' +
+        '<div class="card-cert">' + s.cardnum + ' · ' + s.grade + ' ' + s.gradeWord + (s.cert ? ' · Cert #' + s.cert : '') + '</div>' +
+        '<div class="card-price">DM @lowpopslabs for price</div>' +
+      '</div>' +
+      '<div class="card-actions">' +
+        '<button class="btn btn-outline btn-sm inspect-btn" type="button">Inspect</button>' +
+        '<a class="btn btn-gold btn-sm" href="' + IG + '" target="_blank" rel="noopener">DM on IG</a>' +
+      '</div></div>';
+    card.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      openModal(i);
+    });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(i); }
+    });
+    grid.appendChild(card);
+  });
+
+  /* Filter + search */
+  var cards = Array.prototype.slice.call(grid.children);
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  var searchInput = document.getElementById("slab-search");
+  var emptyState = document.getElementById("empty-state");
+  var resultCount = document.getElementById("result-count");
+  var activeFilter = "all";
+
+  function applyFilters() {
+    var q = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (card) {
+      var ok = (activeFilter === "all" || card.dataset.cat === activeFilter) &&
+               (!q || card.dataset.search.indexOf(q) !== -1);
+      card.hidden = !ok;
+      if (ok) shown++;
+    });
+    emptyState.hidden = shown !== 0;
+    resultCount.textContent = "Showing " + shown + " of " + SLABS.length + " slabs";
+  }
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      filterBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener("input", applyFilters);
+  document.getElementById("filter-all").textContent = "All Slabs (" + SLABS.length + ")";
+  applyFilters();
+
+  /* Toast + copy */
+  var toast = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2400);
+  }
+  function copyText(text, msg) {
+    function done() { showToast(msg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { showToast("Copy failed — long-press the message to copy it."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* Modal */
+  var modal = document.getElementById("slab-modal");
+  var modalSlab = document.getElementById("modal-slab");
+  var modalTitle = document.getElementById("modal-title");
+  var modalGrade = document.getElementById("modal-grade");
+  var modalCert = document.getElementById("modal-cert");
+  var dmPreview = document.getElementById("dm-preview");
+  var intentBtns = document.querySelectorAll(".intent-btn");
+  var offerRow = document.getElementById("offer-row");
+  var offerInput = document.getElementById("offer-amount");
+  var current = null;
+  var intent = "price";
+  var lastFocus = null;
+
+  function dmText() {
+    var base = current.title + " (" + current.cardnum + ", " + current.grade + " " + current.gradeWord + (current.cert ? ", Cert #" + current.cert : "") + ")";
+    if (intent === "price") {
+      return "Hey @lowpopslabs! Is the " + base + " still available, and what's your best price shipped?";
+    }
+    var amt = offerInput.value.replace(/[^0-9.]/g, "");
+    var offer = amt ? "$" + Number(amt).toLocaleString("en-US") : "$[your offer]";
+    return "Hey @lowpopslabs! Interested in the " + base + " — would you consider an offer of " + offer + " shipped?";
+  }
+  function refreshDm() { if (current) dmPreview.textContent = dmText(); }
+
+  function openModal(i) {
+    current = SLABS[i];
+    lastFocus = document.activeElement;
+    modalSlab.innerHTML = slabFrameHTML(current);
+    modalTitle.textContent = current.title;
+    modalGrade.textContent = current.catLabel + " · " + current.grade + " " + current.gradeWord + " · " + current.cardnum;
+    modalCert.textContent = current.cert ? "PSA Cert #" + current.cert : "Cert # available on request";
+    document.getElementById("copy-cert-btn").style.display = current.cert ? "" : "none";
+    offerInput.value = "";
+    refreshDm();
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("modal-close").focus();
+  }
+  function closeModal() {
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
+  });
+
+  intentBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      intentBtns.forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      intent = btn.dataset.intent;
+      offerRow.classList.toggle("show", intent === "offer");
+      refreshDm();
+      if (intent === "offer") offerInput.focus();
+    });
+  });
+  offerInput.addEventListener("input", refreshDm);
+
+  document.getElementById("copy-cert-btn").addEventListener("click", function () {
+    if (current) copyText(current.cert, "Cert #" + current.cert + " copied");
+  });
+  document.getElementById("copy-dm-btn").addEventListener("click", function () {
+    copyText(dmPreview.textContent, "DM message copied — paste it to @lowpopslabs");
+  });
+  document.getElementById("open-ig-btn").addEventListener("click", function () {
+    copyText(dmPreview.textContent, "DM copied — paste it in Instagram");
+  });
+  document.getElementById("copy-wantlist").addEventListener("click", function () {
+    copyText("Hey @lowpopslabs! I'm hunting for a specific slab — Player/Character: ___ · Year/Set: ___ · Parallel: ___ · Target grade: ___ · Budget: $___. Can you source it?",
+             "Want-list DM copied — paste it to @lowpopslabs");
+  });
+</script>
+</body>
+</html>
